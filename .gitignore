@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+.claude/
+blaybus_006CD1_Logo.png
+v2_vs.md
+v2_vs_1.md
