@@ -221,9 +221,9 @@ export default function SocialProofSection() {
 
       {/* Use-case Impact Cards */}
       <motion.div variants={fadeUp} className="mt-14">
-        <p className="mb-6 text-center text-sm font-semibold text-primary-600 tracking-wide">
+        <h3 className="mb-6 text-center text-3xl font-bold text-gray-900 md:text-4xl">
           유형별 검증된 성과
-        </p>
+        </h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {useCases.map((uc) => {
             const Icon = uc.icon;
@@ -260,9 +260,9 @@ export default function SocialProofSection() {
 
       {/* Highlight: Major Clients */}
       <motion.div variants={fadeUp} className="mt-14 text-center">
-        <p className="mb-6 text-sm font-semibold text-primary-600 tracking-wide">
+        <h3 className="mb-6 text-3xl font-bold text-gray-900 md:text-4xl">
           주요 도입 기관
-        </p>
+        </h3>
         <div className="flex flex-wrap items-center justify-center gap-4">
           {[
             "신한은행",

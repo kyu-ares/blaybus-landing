@@ -8,6 +8,7 @@ import SocialProofSection from "@/components/sections/SocialProofSection";
 import ReuseTrustSection from "@/components/sections/ReuseTrustSection";
 import CtaSection from "@/components/sections/CtaSection";
 import FaqSection from "@/components/sections/FaqSection";
+import LogoMarqueeSection from "@/components/sections/LogoMarqueeSection";
 import FinalCtaSection from "@/components/sections/FinalCtaSection";
 
 export default function Home() {
@@ -15,6 +16,8 @@ export default function Home() {
     <>
       {/* 1. 가치 제안 + 핵심 숫자 */}
       <HeroSection />
+      {/* 1.5. 도입 기관 로고 마키 */}
+      <LogoMarqueeSection />
       {/* 2. 문제 공감 + 해결 1:1 매칭 */}
       <ProblemSolutionSection />
       {/* 3. 솔루션 개요 (5단계 플로우) */}

@@ -3,10 +3,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { fadeUp } from "@/lib/animations";
-import { cta } from "@/lib/constants";
 import SectionWrapper from "@/components/ui/SectionWrapper";
-import Button from "@/components/ui/Button";
-import { ArrowRight, Mail, Send, CheckCircle2, X } from "lucide-react";
+import { Send, CheckCircle2 } from "lucide-react";
 
 const meetingDates = (() => {
   const dates: string[] = [];
@@ -27,7 +25,6 @@ const meetingDates = (() => {
 })();
 
 export default function FinalCtaSection() {
-  const [showForm, setShowForm] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     company: "",
@@ -89,27 +86,7 @@ export default function FinalCtaSection() {
       </motion.div>
 
       <AnimatePresence mode="wait">
-        {!showForm && !submitted && (
-          <motion.div
-            key="buttons"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            exit={{ opacity: 0, y: -10 }}
-            className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center"
-          >
-            <Button size="lg" onClick={() => setShowForm(true)}>
-              도입 상담 신청하기
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-            <Button variant="secondary" size="lg" href={cta.emailLink}>
-              <Mail className="mr-2 h-5 w-5" />
-              이메일로 문의하기
-            </Button>
-          </motion.div>
-        )}
-
-        {showForm && !submitted && (
+        {!submitted && (
           <motion.div
             key="form"
             initial={{ opacity: 0, y: 20 }}
@@ -119,14 +96,6 @@ export default function FinalCtaSection() {
             className="mx-auto mt-10 max-w-2xl"
           >
             <div className="relative rounded-3xl border border-gray-200 bg-white p-6 shadow-xl sm:p-8">
-              {/* Close button */}
-              <button
-                onClick={() => setShowForm(false)}
-                className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
-              >
-                <X className="h-4 w-4" />
-              </button>
-
               <div className="mb-6">
                 <h3 className="text-xl font-bold text-gray-900">
                   도입 상담 신청
@@ -298,7 +267,6 @@ export default function FinalCtaSection() {
               <button
                 onClick={() => {
                   setSubmitted(false);
-                  setShowForm(false);
                   setForm({
                     company: "",
                     department: "",
